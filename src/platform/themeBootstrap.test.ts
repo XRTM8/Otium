@@ -46,7 +46,7 @@ describe('theme before React mounts', () => {
   );
 
   it('falls back for inherited property names and honors the legacy key when the primary key is absent', () => {
-    expect(bootstrap({ otium_theme: '__proto__', tirs_theme: 'amber' }).root.dataset).toEqual({ theme: 'paper' });
+    expect(bootstrap({ otium_theme: '__proto__', tirs_theme: 'amber' }).root.dataset).toEqual({ theme: 'amoled' });
     expect(bootstrap({ tirs_theme: 'amber' }).root.dataset).toEqual({ theme: 'amber' });
   });
 });
