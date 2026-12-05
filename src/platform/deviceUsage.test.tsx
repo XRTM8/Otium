@@ -28,7 +28,7 @@ it('validates stored roles and remembers a manually selected Android board', () 
 it('reports web platform in browser mode even when desktop UA is present', () => {
   vi.stubGlobal('navigator', { userAgent: 'Windows NT Desktop', maxTouchPoints: 0 });
   expect(getPlatformId()).toBe('web');
-  expect(detectDeviceRole()).toBe('display');
+  expect(detectDeviceRole()).toBe('computer');
 });
 it('changes roles without remounting children, losing the active board, or changing roles on rotation', async () => {
   vi.stubGlobal('navigator', { userAgent: 'Android Mobile', maxTouchPoints: 5 });
