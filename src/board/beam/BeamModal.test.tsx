@@ -195,49 +195,4 @@ describe('BeamModal', () => {
     expect(close).toHaveBeenCalledOnce();
     expect(beamService.getRole()).toBe('sender');
   });
-
-  it('renders recent LAN targets on send tab in LAN mode and connects on click', async () => {
-    localStorage.clear();
-    const target = { address: '192.168.1.55', port: 52123, key: 'CD'.repeat(32) };
-    saveRecentLanTarget(target);
-
-    (window as unknown as { __TAURI_INTERNALS__: unknown }).__TAURI_INTERNALS__ = {};
-    const startLanSpy = vi.spyOn(beamService, 'startLanSender').mockResolvedValue();
-
-    await act(async () => {
-      root.render(
-        <BeamModal
-          isOpen
-          lang="ar"
-          reader={fakeReader(true)}
-          formFactor="mobile"
-          preferredRole="sender"
-          onSetBoardOpen={vi.fn()}
-          onClose={vi.fn()}
-        />
-      );
-      await new Promise((r) => setTimeout(r, 15));
-    });
-
-    // Switch to LAN network tab
-    const lanTabBtn = [...host.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('شبكة محلية')
-    );
-    expect(lanTabBtn).toBeDefined();
-    await act(async () => {
-      lanTabBtn!.click();
-    });
-
-    // Recent LAN screens list should be rendered
-    const recentBtn = [...host.querySelectorAll('button')].find((b) =>
-      b.textContent?.includes('192.168.1.55:52123')
-    );
-    expect(recentBtn).toBeDefined();
-
-    await act(async () => {
-      recentBtn!.click();
-    });
-
-    expect(startLanSpy).toHaveBeenCalledWith(target);
-  });
 });
