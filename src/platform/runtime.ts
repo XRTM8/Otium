@@ -1,10 +1,8 @@
-import { openUrl } from '@tauri-apps/plugin-opener';
-
 export type PlatformId = 'windows' | 'android' | 'web';
 export type FormFactor = 'desktop' | 'mobile';
 
 export function isTauriRuntime(): boolean {
-  return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+  return false;
 }
 
 export function getPlatformId(): PlatformId {
@@ -68,14 +66,6 @@ export async function openExternalLink(url: string): Promise<void> {
     return;
   }
   const safeUrl = parsed.toString();
-  if (isTauriRuntime()) {
-    try {
-      await openUrl(safeUrl);
-      return;
-    } catch (e) {
-      console.warn('Failed to open external URL via Tauri plugin-opener:', e);
-    }
-  }
   if (typeof window !== 'undefined') {
     window.open(safeUrl, '_blank', 'noopener,noreferrer');
   }

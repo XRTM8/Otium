@@ -13,16 +13,14 @@ import { useUpdateChecker } from '../core/updates/useUpdateChecker';
 import type { RestoreSummary } from '../core/storage/backupFormat';
 import type { SaveTextOutcome } from '../platform/saveFile';
 import { getUpdateAdapter } from '../platform/updates';
-import { isOcrLanguageCached, preloadOcrLanguage } from '../scanner/core/ocr/ocrEngine';
-import type { CropMode } from '../scanner/core/types';
 import { trapModalFocus } from '../core/utils/a11y';
 import { FontsTabPanel } from './settings/FontsAndReadingTabs';
 import { ReadingTabPanel } from './settings/ReadingTabPanel';
-import { AboutTabPanel, DataTabPanel, ScannerTabPanel } from './settings/ScannerDataAboutTabs';
+import { AboutTabPanel, DataTabPanel } from './settings/ScannerDataAboutTabs';
 import { useSettingsSheetDrag } from './settings/useSettingsSheetDrag';
 import { useSettingsBackupActions } from './settings/useSettingsBackupActions';
 
-export type SettingsTab = 'fonts' | 'reading' | 'scanner' | 'data' | 'about';
+export type SettingsTab = 'fonts' | 'reading' | 'data' | 'about';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -90,28 +88,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab || 'fonts');
 
-  // Scanner Preferences
-  const [cropMode, setCropMode] = useState<CropMode>(() => {
-    try {
-      return (localStorage.getItem('otium_scan_crop_mode') as CropMode) || 'auto';
-    } catch {
-      return 'auto';
-    }
-  });
-
-  const [ocrCached, setOcrCached] = useState(() => isOcrLanguageCached('ara+eng'));
-  const [isDownloadingOcr, setIsDownloadingOcr] = useState(false);
-  const [ocrProgress, setOcrProgress] = useState(0);
-
-  const handleToggleCropMode = (mode: CropMode) => {
-    setCropMode(mode);
-    try {
-      localStorage.setItem('otium_scan_crop_mode', mode);
-    } catch (err) {
-      console.warn('[SettingsModal] Failed to persist crop mode:', err);
-    }
-  };
-
   const {
     isExpanded,
     dragOffset,
@@ -120,23 +96,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     handlePointerMove,
     handlePointerUp,
   } = useSettingsSheetDrag(isOpen, onClose);
-
-  const handleDownloadOcr = async () => {
-    setIsDownloadingOcr(true);
-    setOcrProgress(0);
-    try {
-      const ok = await preloadOcrLanguage('ara+eng', (prog) => {
-        setOcrProgress(prog);
-      });
-      if (ok) {
-        setOcrCached(true);
-      }
-    } catch (err) {
-      console.warn('[SettingsModal] Failed to preload OCR language pack:', err);
-    } finally {
-      setIsDownloadingOcr(false);
-    }
-  };
 
   const [updateAdapter] = useState(getUpdateAdapter);
   const updates = useUpdateChecker(updateAdapter);
@@ -186,7 +145,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const tabs: { id: SettingsTab; label: string }[] = [
     { id: 'fonts', label: ar ? 'الخطوط' : 'Fonts' },
     { id: 'reading', label: ar ? 'العرض' : 'Reading' },
-    { id: 'scanner', label: ar ? 'الماسح' : 'Scanner' },
     { id: 'data', label: ar ? 'البيانات' : 'Data' },
     { id: 'about', label: ar ? 'حول التطبيق' : 'About' }
   ];
@@ -315,18 +273,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onKeepScreenAwakeChange={onKeepScreenAwakeChange}
               rememberDocTheme={rememberDocTheme}
               onRememberDocThemeChange={onRememberDocThemeChange}
-            />
-          )}
-
-          {activeTab === 'scanner' && (
-            <ScannerTabPanel
-              ar={ar}
-              cropMode={cropMode}
-              onToggleCropMode={handleToggleCropMode}
-              ocrCached={ocrCached}
-              isDownloadingOcr={isDownloadingOcr}
-              ocrProgress={ocrProgress}
-              onDownloadOcr={() => void handleDownloadOcr()}
             />
           )}
 

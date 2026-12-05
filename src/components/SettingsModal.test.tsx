@@ -26,11 +26,6 @@ vi.mock('../core/storage/documents', () => ({
   })),
 }));
 
-vi.mock('../scanner/core/ocr/ocrEngine', () => ({
-  isOcrLanguageCached: () => false,
-  preloadOcrLanguage: vi.fn(async () => {}),
-}));
-
 let host: HTMLDivElement;
 let root: Root;
 
@@ -76,11 +71,10 @@ describe('SettingsModal', () => {
     const dialog = host.querySelector('[role="dialog"]');
     expect(dialog).not.toBeNull();
     expect(host.textContent).toContain('الخطوط');
-    expect(host.textContent).toContain('الماسح');
     expect(host.textContent).toContain('البيانات');
   });
 
-  it('switches to scanner and data tabs, toggles crop mode, and exports backup', async () => {
+  it('switches to data tab and exports backup', async () => {
     const props = baseProps();
     await act(async () => {
       root.render(<SettingsModal {...props} />);
@@ -95,9 +89,7 @@ describe('SettingsModal', () => {
       });
     };
 
-    await clickText('الماسح');
-    await clickText('كشف ذكي للحواف');
-    expect(labStorage.getItem('otium_scan_crop_mode')).toBe('auto');
+    await clickText('البيانات');
 
     await clickText('البيانات');
     await clickText('تصدير نسخة احتياطية');

@@ -1,6 +1,23 @@
-import { sanitizeFilename } from '../scanner/core/nativeBridge';
-
 export type SaveTextOutcome = 'native-picker' | 'download' | 'unavailable';
+
+function sanitizeFilename(raw: string, fallback = 'otium-export.txt'): string {
+  const cleaned = raw.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim();
+  return cleaned || fallback;
+}
+
+export async function saveBlobFile(blob: Blob, fileName: string): Promise<boolean> {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  const safeName = sanitizeFilename(fileName, 'otium-export.pdf');
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = safeName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return true;
+}
 
 interface NativeFileBridge {
   saveTextFile?: (content: string, fileName: string, mimeType: string) => boolean;

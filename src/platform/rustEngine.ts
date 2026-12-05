@@ -1,5 +1,8 @@
-import { invoke } from '@tauri-apps/api/core';
 import { isTauriRuntime } from './runtime';
+
+const invoke = async <T>(_cmd: string, _args?: Record<string, unknown>): Promise<T> => {
+  throw new Error('Native Tauri IPC is disabled in Web mode.');
+};
 
 export interface RustEngineStatus {
   version: string;

@@ -2,8 +2,6 @@ import React, { useEffect, useLayoutEffect, useState, useCallback } from 'react'
 import { Cast, Upload } from 'lucide-react';
 import { useReaderController } from '../app/useReaderController';
 import { getThemeBackground } from '../app/themeBackground';
-import { isTauriRuntime } from '../platform/runtime';
-import { invoke } from '@tauri-apps/api/core';
 import { ReaderOverlays } from '../components/ReaderOverlays';
 import { TextSelectionMenu } from '../components/TextSelectionMenu';
 import { Toolbar } from '../components/Toolbar';
@@ -141,65 +139,11 @@ const DesktopReader: React.FC = () => {
     window.addEventListener('dragleave', handleDragLeave);
     window.addEventListener('drop', handleDrop);
 
-    // Tauri native OS file drop event listener
-    let tauriUnlisten: (() => void) | undefined;
-    if (isTauriRuntime()) {
-      void import('@tauri-apps/api/webview').then(({ getCurrentWebview }) => {
-        void getCurrentWebview().onDragDropEvent((event) => {
-          const payload = event.payload;
-          if (payload.type === 'enter' || payload.type === 'over') {
-            setIsDraggingOverWindow(true);
-          } else if (payload.type === 'leave') {
-            setIsDraggingOverWindow(false);
-          } else if (payload.type === 'drop') {
-            setIsDraggingOverWindow(false);
-            const filePath = payload.paths?.[0];
-            if (filePath) {
-              const currentReader = readerRef.current;
-              const name = filePath.split(/[/\\]/).pop() || 'document';
-              const { kind, mime } = describeFile(name);
-              if (kind === 'pdf' || !filePath.includes('.')) {
-                void invoke<ArrayBuffer | number[]>('read_pdf_bytes', { path: filePath })
-                  .then((bytes) => {
-                    const data = bytes instanceof ArrayBuffer ? bytes : new Uint8Array(bytes as number[]).buffer;
-                    void currentReader.loadDocumentBytes(data, name.endsWith('.pdf') ? name : `${name}.pdf`);
-                  })
-                  .catch((err) => {
-                    console.error('Failed to read dropped PDF in Tauri:', err);
-                    currentReader.setDocumentError(currentReader.lang === 'ar' ? 'تعذر فتح الملف المسحوب.' : 'Could not open dropped file.');
-                  });
-              } else if (kind !== 'unsupported' && kind !== 'office') {
-                void invoke<ArrayBuffer | number[]>('read_media_file_bytes', { path: filePath })
-                  .then((bytes) => {
-                    const data = bytes instanceof ArrayBuffer ? bytes : new Uint8Array(bytes as number[]);
-                    const file = new File([data], name, mime ? { type: mime } : undefined);
-                    void mediaRef.current.open(file);
-                  })
-                  .catch((err) => {
-                    console.error('Failed to read dropped media file in Tauri:', err);
-                    currentReader.setDocumentError(currentReader.lang === 'ar' ? 'تعذر فتح الملف المسحوب.' : 'Could not open dropped file.');
-                  });
-              } else {
-                currentReader.setDocumentError(
-                  currentReader.lang === 'ar'
-                    ? 'صيغة الملف المسحوب غير مدعومة.'
-                    : 'Dropped file format is not supported.'
-                );
-              }
-            }
-          }
-        }).then((fn) => {
-          tauriUnlisten = fn;
-        });
-      });
-    }
-
     return () => {
       window.removeEventListener('dragenter', handleDragEnter);
       window.removeEventListener('dragover', handleDragOver);
       window.removeEventListener('dragleave', handleDragLeave);
       window.removeEventListener('drop', handleDrop);
-      if (tauriUnlisten) tauriUnlisten();
     };
   }, []);
 

@@ -1,5 +1,12 @@
-import { Channel, invoke } from '@tauri-apps/api/core';
 import { arrayBufferToBase64, base64ToArrayBuffer } from './beamUtils';
+
+class Channel<T> {
+  onmessage: ((message: T) => void) | null = null;
+}
+
+const invoke = async <T>(_cmd: string, _args?: Record<string, unknown>): Promise<T> => {
+  throw new Error('LAN transport requires native runtime; use WebRTC in Browser mode.');
+};
 
 export interface BeamDirectChannel {
   readonly readyState: RTCDataChannelState;

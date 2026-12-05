@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PDFDocument, degrees } from 'pdf-lib';
-vi.mock('../../scanner/core/nativeBridge', () => ({ nativeSavePdf: vi.fn().mockResolvedValue(true) }));
-import { nativeSavePdf } from '../../scanner/core/nativeBridge';
+vi.mock('../../platform/saveFile', () => ({ saveBlobFile: vi.fn().mockResolvedValue(true) }));
+import { saveBlobFile } from '../../platform/saveFile';
 import { exportInkPdf, overlayPlacement, toPageCoordinates, parseHexColor } from './inkExport';
 
 describe('PDF annotation placement and vector export', () => {
@@ -98,7 +98,7 @@ describe('PDF annotation placement and vector export', () => {
       // Verify NO canvas was created!
       expect(createElement).not.toHaveBeenCalled();
 
-      const call = vi.mocked(nativeSavePdf).mock.calls.at(-1);
+      const call = vi.mocked(saveBlobFile).mock.calls.at(-1);
       expect(call).toBeDefined();
       expect(call![1]).toBe('VectorLecture-annotated.pdf');
       const exported = await PDFDocument.load(await (call![0] as Blob).arrayBuffer());
@@ -179,7 +179,7 @@ describe('PDF annotation placement and vector export', () => {
       // Verify the note text was painted to canvas
       expect(context.fillText).toHaveBeenCalled();
 
-      const call = vi.mocked(nativeSavePdf).mock.calls.at(-1);
+      const call = vi.mocked(saveBlobFile).mock.calls.at(-1);
       expect(call).toBeDefined();
       expect(call![1]).toBe('Lecture-annotated.pdf');
       const exported = await PDFDocument.load(await (call![0] as Blob).arrayBuffer());

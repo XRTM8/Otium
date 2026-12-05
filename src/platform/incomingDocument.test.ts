@@ -1,8 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it, vi } from 'vitest';
 import { MAX_INCOMING_PDF_BYTES, registerIncomingDocumentHandler } from './incomingDocument';
-vi.mock('./runtime', () => ({ getPlatformId: () => 'android', isTauriRuntime: () => true }));
-vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn() }));
+vi.mock('./runtime', () => ({ getPlatformId: () => 'android', isTauriRuntime: () => false }));
 let dispose = () => {};
 const nativeWindow = window as any;
 afterEach(() => { dispose(); delete nativeWindow.OtiumFile; });

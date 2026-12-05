@@ -108,10 +108,6 @@ vi.mock('../board/beam/BeamModal', () => ({
   ),
 }));
 
-vi.mock('../scanner/ScannerModal', () => ({
-  ScannerModal: () => <div data-testid="scanner-modal" />,
-}));
-
 function makeReader(hasDoc: boolean): ReaderController {
   return {
     doc: hasDoc ? ({ numPages: 5 } as ReaderController['doc']) : null,

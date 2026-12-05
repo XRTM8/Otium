@@ -1,6 +1,6 @@
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { paintInk, type InkMark } from './ink';
-import { nativeSavePdf } from '../../scanner/core/nativeBridge';
+import { saveBlobFile } from '../../platform/saveFile';
 import type { TextAnnotation } from '../types';
 
 export function overlayPlacement(box: { x: number; y: number; width: number; height: number }, angle: number) {
@@ -152,7 +152,7 @@ export async function exportInkPdf(
   }
 
   const output = await pdf.save();
-  const saved = await nativeSavePdf(
+  const saved = await saveBlobFile(
     new Blob([output as BlobPart], { type: 'application/pdf' }),
     `${title.replace(/\.pdf$/i, '')}-annotated.pdf`
   );

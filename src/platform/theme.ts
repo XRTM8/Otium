@@ -88,20 +88,4 @@ export function syncNativeTheme(theme: ThemeMode): void {
       // The native bridge is best-effort; the web UI is already themed.
     }
   }
-
-  if (!isTauriRuntime()) return;
-
-  void import('@tauri-apps/api/window')
-    .then(({ getCurrentWindow }) => {
-      const current = getCurrentWindow();
-      void current.setTheme(light ? 'light' : 'dark').then(undefined, (err: unknown) => {
-        console.debug('[Theme] Native window setTheme skipped:', err);
-      });
-      void current.setBackgroundColor(background).then(undefined, (err: unknown) => {
-        console.debug('[Theme] Native window setBackgroundColor skipped:', err);
-      });
-    })
-    .catch(() => {
-      // Browser previews do not expose the Tauri window API.
-    });
 }

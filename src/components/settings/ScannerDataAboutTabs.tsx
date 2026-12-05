@@ -1,13 +1,11 @@
 import React from 'react';
 import {
   AlertTriangle,
-  Camera,
   CheckCircle2,
   Download,
   HardDrive,
   Loader2,
   RefreshCw,
-  Sparkles,
   Upload,
 } from 'lucide-react';
 import type { Language } from '../../core/i18n/translations';
@@ -17,7 +15,6 @@ import type { RestoreSummary } from '../../core/storage/backupFormat';
 import type { SaveTextOutcome } from '../../platform/saveFile';
 import { getCurrentVersion } from '../../core/updates/currentVersion';
 import { getPlatformLabel } from '../../platform/runtime';
-import type { CropMode } from '../../scanner/core/types';
 import { UpdateStatus } from './UpdateStatus';
 
 interface UpdateControls {
@@ -35,126 +32,6 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
 }
-
-export const ScannerTabPanel: React.FC<{
-  ar: boolean;
-  cropMode: CropMode;
-  onToggleCropMode: (mode: CropMode) => void;
-  ocrCached: boolean;
-  isDownloadingOcr: boolean;
-  ocrProgress: number;
-  onDownloadOcr: () => void;
-}> = ({
-  ar,
-  cropMode,
-  onToggleCropMode,
-  ocrCached,
-  isDownloadingOcr,
-  ocrProgress,
-  onDownloadOcr,
-}) => (
-  <div className="space-y-3.5 animate-in fade-in-50 duration-150">
-    {/* Document Crop Framing */}
-    <div className="rounded-2xl bg-hover-subtle border border-line-subtle p-3.5 space-y-2">
-      <div className="flex items-center gap-2">
-        <Camera className="w-4 h-4 text-accent" />
-        <span className="text-xs font-bold text-ink">
-          {ar ? 'تحديد وقص المستندات بالكاميرا' : 'Document Edge Cropping'}
-        </span>
-      </div>
-      <p className="text-[11px] text-ink-muted leading-relaxed">
-        {ar
-          ? 'اختر ما إذا كان الماسح يلتقط الإطار كاملاً يدوياً أو يكتشف حواف الأوراق ويزيل الخلفية تلقائياً.'
-          : 'Choose whether the camera captures the full frame or detects paper boundaries automatically.'}
-      </p>
-      <div className="grid grid-cols-2 gap-2 pt-1">
-        <button
-          type="button"
-          onClick={() => onToggleCropMode('full')}
-          className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
-            cropMode === 'full'
-              ? 'bg-accent/15 border-accent/40 text-highlight'
-              : 'bg-white/[0.02] border-line-subtle text-ink-muted hover:text-ink'
-          }`}
-        >
-          {ar ? 'كامل الإطار (يدوي)' : 'Full Frame (Manual)'}
-        </button>
-        <button
-          type="button"
-          onClick={() => onToggleCropMode('auto')}
-          className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
-            cropMode === 'auto'
-              ? 'bg-accent/15 border-accent/40 text-highlight'
-              : 'bg-white/[0.02] border-line-subtle text-ink-muted hover:text-ink'
-          }`}
-        >
-          {ar ? 'كشف ذكي للحواف' : 'Auto Smart Crop'}
-        </button>
-      </div>
-    </div>
-
-    {/* Offline OCR Engine */}
-    <div className="rounded-2xl bg-hover-subtle border border-line-subtle p-3.5 space-y-2">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-accent" />
-          <span className="text-xs font-bold text-ink">
-            {ar ? 'التعرّف الضوئي غير المتصل (OCR)' : 'Offline Text Recognition (OCR)'}
-          </span>
-        </div>
-        <span
-          className={`text-[10px] px-2 py-0.5 rounded-full font-mono border ${
-            ocrCached
-              ? 'border-emerald-500/30 text-success-ink bg-emerald-500/10'
-              : 'border-line-subtle text-ink-muted'
-          }`}
-        >
-          {ocrCached ? (ar ? 'جاهز ومدمج محلياً' : 'Ready (Bundled)') : ar ? 'غير مخزّن' : 'Not Cached'}
-        </span>
-      </div>
-      <p className="text-[11px] text-ink-muted leading-relaxed">
-        {ar
-          ? 'يستخرج النصوص العربية والإنجليزية من المستندات والصور محلياً 100% عبر Tesseract المدمج دون أي اتصال بالسحابة.'
-          : 'Extracts Arabic & English text from documents locally via on-device Tesseract engine.'}
-      </p>
-      {ocrCached ? (
-        <div className="pt-1">
-          <div className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-success-ink text-xs font-medium">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>
-              {ar
-                ? 'حزمة اللغات (العربية والإنجليزية) مدمجة في التطبيق وجاهزة للعمل أوفلاين فوراً.'
-                : 'Arabic & English language packs are pre-bundled and 100% offline ready.'}
-            </span>
-          </div>
-        </div>
-      ) : (
-        <div className="pt-1">
-          <button
-            type="button"
-            onClick={onDownloadOcr}
-            disabled={isDownloadingOcr}
-            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-accent/15 border border-accent/30 text-highlight hover:bg-accent/25 text-xs font-bold disabled:opacity-60 transition-colors cursor-pointer"
-          >
-            {isDownloadingOcr ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>
-                  {ar ? `جارٍ التجهيز (${Math.round(ocrProgress * 100)}%)…` : `Preloading (${Math.round(ocrProgress * 100)}%)…`}
-                </span>
-              </>
-            ) : (
-              <>
-                <Download className="w-4 h-4" />
-                <span>{ar ? 'تجهيز حزمة التعرّف الضوئي (عربي + إنجليزي)' : 'Preload OCR Language Pack'}</span>
-              </>
-            )}
-          </button>
-        </div>
-      )}
-    </div>
-  </div>
-);
 
 export const DataTabPanel: React.FC<{
   ar: boolean;
