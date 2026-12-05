@@ -1,14 +1,25 @@
-<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Flat, high-contrast plate: crisp in light and dark taskbars, no glow or
-       gradients that could smear at 16px. -->
-  <rect width="512" height="512" rx="112" fill="#0B0906"/>
-  <rect x="2" y="2" width="508" height="508" rx="110" stroke="#F7D08A" stroke-opacity="0.16" stroke-width="4"/>
-
-  <!-- Otium folio mark -->
-  <g>
-    <path d="M256 198C222 176 182 169 147 173V338C182 334 222 341 256 363V198Z" fill="#F7D08A"/>
-    <path d="M256 198C290 176 330 169 365 173V338C330 334 290 341 256 363V198Z" fill="#F7D08A"/>
-    <path d="M256 204V357" stroke="#0B0906" stroke-width="11" stroke-linecap="round"/>
-    <path d="M178 218C204 217 229 221 245 231M178 250C204 249 229 253 245 263M334 218C308 217 283 221 267 231M334 250C308 249 283 253 267 263" stroke="#0B0906" stroke-width="8" stroke-linecap="round" opacity="0.38"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="108" height="108" rx="24" ry="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#squircle)">
+    <rect width="108" height="108" fill="#070204"/>
+    <circle cx="54" cy="54" r="46" fill="#9E1B42" fill-opacity="0.08"/>
+    <circle cx="54" cy="54" r="34" fill="#72142B" fill-opacity="0.15"/>
+    <circle cx="54" cy="54" r="20" fill="#9E1B42" fill-opacity="0.22"/>
+    <circle cx="54" cy="55" r="24" fill="#FF3366" fill-opacity="0.13"/>
+    <path fill="#FFFFFF" d="M54,24.3 L59.2,29.5 L54,34.7 L48.8,29.5 Z"/>
+    <path fill="#FFB3C1" d="M54,26.8 L56.7,29.5 L54,32.2 L51.3,29.5 Z"/>
+    <path fill="#E02447" d="M52,41 C41,38 30,41 25,46 L25,75 C31,70 41,68 52,71 Z"/>
+    <path fill="#9C1030" d="M52,44 C43,41.5 34,43.5 28,47.5 L28,72 C34,68 43,66.5 52,69 Z"/>
+    <path fill="#9C1030" d="M56,41 C67,38 78,41 83,46 L83,75 C77,70 67,68 56,71 Z"/>
+    <path fill="#E02447" d="M56,41 C66,38.5 75,40.5 80,44.5 L80,55 C74,51 65,49.5 56,52 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.3" d="M62,56 L76,54.5 L76,57 L62,58.5 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.22" d="M62,62 L74,60.8 L74,63.2 L62,64.4 Z"/>
+    <rect x="52.4" y="39.5" width="3.2" height="34" fill="#FFFFFF"/>
+    <path fill="#FFFFFF" d="M37,43 L44,41.5 L44,58 L40.5,54.5 L37,58 Z"/>
+    <path fill="#E02447" d="M34,76 C44,72.5 56,72.5 67,77 C73,79.5 77,77.5 77,77.5 C77,77.5 72,82 64,79.5 C54,76.5 44,77.5 34,76 Z"/>
   </g>
 </svg>

@@ -1,25 +1,25 @@
 /* Themes: each block supplies the same semantic token contract with tuned typographic contrast and luxury glass. */
 .theme-paper {
   color-scheme: light;
-  --app-bg: #f4ede1;
-  --surface-1: rgba(250, 246, 238, 0.88);
-  --surface-2: rgba(255, 252, 246, 0.94);
-  --surface-hover: rgba(45, 38, 30, 0.08);
-  --surface-hover-subtle: rgba(45, 38, 30, 0.045);
-  --surface-hover-strong: rgba(45, 38, 30, 0.14);
-  --ink: #221a12;
-  --ink-muted: #4e3f32;
-  --ink-faint: #796654;
-  --line: rgba(45, 38, 30, 0.16);
-  --line-subtle: rgba(45, 38, 30, 0.08);
-  --line-strong: rgba(45, 38, 30, 0.28);
-  --scrim: rgba(41, 37, 36, 0.42);
-  --accent: #d97706;
-  --accent-strong: #b45309;
-  --on-accent: #ffffff;
-  --highlight: #b45309;
+  --app-bg: #FBF7EE;
+  --surface-1: rgba(244, 236, 224, 0.92);
+  --surface-2: rgba(253, 251, 245, 0.96);
+  --surface-hover: rgba(114, 20, 43, 0.08);
+  --surface-hover-subtle: rgba(114, 20, 43, 0.045);
+  --surface-hover-strong: rgba(114, 20, 43, 0.14);
+  --ink: #231815;
+  --ink-muted: #6B5B49;
+  --ink-faint: #8C7A65;
+  --line: rgba(35, 24, 21, 0.14);
+  --line-subtle: rgba(35, 24, 21, 0.08);
+  --line-strong: rgba(35, 24, 21, 0.24);
+  --scrim: rgba(35, 24, 21, 0.42);
+  --accent: #72142B;
+  --accent-strong: #8B1538;
+  --on-accent: #FFFFFF;
+  --highlight: #72142B;
   --success-ink: #047857;
-  --danger-ink: #be123c;
+  --danger-ink: #BE123C;
 }
 
 .theme-midnight {
@@ -93,49 +93,49 @@
 
 .theme-pure {
   color-scheme: light;
-  --app-bg: #f8fafc;
-  --surface-1: rgba(255, 255, 255, 0.88);
-  --surface-2: rgba(255, 255, 255, 0.96);
-  --surface-hover: rgba(15, 23, 42, 0.07);
-  --surface-hover-subtle: rgba(15, 23, 42, 0.04);
-  --surface-hover-strong: rgba(15, 23, 42, 0.13);
-  --ink: #0f172a;
-  --ink-muted: #334155;
-  --ink-faint: #64748b;
-  --line: rgba(15, 23, 42, 0.13);
-  --line-subtle: rgba(15, 23, 42, 0.07);
-  --line-strong: rgba(15, 23, 42, 0.24);
-  --scrim: rgba(15, 23, 42, 0.38);
-  --accent: #6366f1;
-  --accent-strong: #4338ca;
-  --on-accent: #ffffff;
-  --highlight: #b45309;
+  --app-bg: #FFFFFF;
+  --surface-1: rgba(246, 247, 249, 0.92);
+  --surface-2: rgba(255, 255, 255, 0.98);
+  --surface-hover: rgba(114, 20, 43, 0.07);
+  --surface-hover-subtle: rgba(114, 20, 43, 0.04);
+  --surface-hover-strong: rgba(114, 20, 43, 0.13);
+  --ink: #0F1014;
+  --ink-muted: #5A606E;
+  --ink-faint: #7E8594;
+  --line: rgba(15, 16, 20, 0.12);
+  --line-subtle: rgba(15, 16, 20, 0.07);
+  --line-strong: rgba(15, 16, 20, 0.22);
+  --scrim: rgba(15, 16, 20, 0.38);
+  --accent: #72142B;
+  --accent-strong: #8B1538;
+  --on-accent: #FFFFFF;
+  --highlight: #72142B;
   --success-ink: #047857;
-  --danger-ink: #be123c;
+  --danger-ink: #BE123C;
 }
 
-/* AMOLED true black for OLED phones */
+/* AMOLED true black + Velvet Burgundy (Otium Signature) */
 .theme-amoled {
   color-scheme: dark;
   --app-bg: #000000;
-  --surface-1: rgba(8, 8, 8, 0.90);
-  --surface-2: rgba(14, 14, 14, 0.96);
-  --surface-hover: rgba(248, 250, 252, 0.10);
-  --surface-hover-subtle: rgba(248, 250, 252, 0.05);
-  --surface-hover-strong: rgba(248, 250, 252, 0.16);
-  --ink: #ffffff;
-  --ink-muted: #cbd5e1;
-  --ink-faint: #8195af;
-  --line: rgba(248, 250, 252, 0.18);
-  --line-subtle: rgba(248, 250, 252, 0.09);
-  --line-strong: rgba(248, 250, 252, 0.30);
-  --scrim: rgba(0, 0, 0, 0.70);
-  --accent: #10b981;
-  --accent-strong: #047857;
-  --on-accent: #04140d;
-  --highlight: #fbbf24;
-  --success-ink: #6ee7b7;
-  --danger-ink: #fecdd3;
+  --surface-1: rgba(14, 15, 20, 0.92);
+  --surface-2: rgba(23, 25, 34, 0.96);
+  --surface-hover: rgba(185, 28, 71, 0.12);
+  --surface-hover-subtle: rgba(185, 28, 71, 0.06);
+  --surface-hover-strong: rgba(185, 28, 71, 0.20);
+  --ink: #F3F4F6;
+  --ink-muted: #A3A7B5;
+  --ink-faint: #717684;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-subtle: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.24);
+  --scrim: rgba(0, 0, 0, 0.72);
+  --accent: #B91C47;
+  --accent-strong: #9E1B42;
+  --on-accent: #FFFFFF;
+  --highlight: #F59EB4;
+  --success-ink: #6EE7B7;
+  --danger-ink: #FECDD3;
 }
 
 /* Historical parchment */

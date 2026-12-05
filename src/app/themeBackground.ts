@@ -4,7 +4,7 @@ import type { ThemeMode } from '../core/types';
 export function getThemeBackground(theme: ThemeMode): string {
   switch (theme) {
     case 'paper':
-      return '#f4ede1';
+      return '#FBF7EE';
     case 'midnight':
       return '#06090f';
     case 'eink':
@@ -23,6 +23,6 @@ export function getThemeBackground(theme: ThemeMode): string {
       return '#15181e';
     case 'pure':
     default:
-      return '#f1f5f9';
+      return '#FFFFFF';
   }
 }

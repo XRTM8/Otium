@@ -1,10 +1,10 @@
 (() => {
   // Keep this synchronous so the browser and native bars use the saved palette before React mounts.
   const themes = {
-    paper: ['#f4ede1', true],
+    paper: ['#FBF7EE', true],
     parchment: ['#ede2cd', true],
     eink: ['#dfdfdf', true],
-    pure: ['#f1f5f9', true],
+    pure: ['#FFFFFF', true],
     sakura: ['#fbf1f3', true],
     midnight: ['#06090f', false],
     amber: ['#14100c', false],
@@ -21,7 +21,7 @@
   };
   const validTheme = (theme, fallback) => Object.hasOwn(themes, theme) ? theme : fallback;
   const schedule = read('otium_theme_schedule');
-  let theme = validTheme(read('otium_theme') ?? read('tirs_theme'), 'paper');
+  let theme = validTheme(read('otium_theme') ?? read('tirs_theme'), 'amoled');
   if (schedule === 'system' || schedule === 'sunset') {
     const hour = new Date().getHours();
     const night = schedule === 'system'
