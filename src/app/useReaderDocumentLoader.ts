@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { isPdfBuffer, openPdf, type PdfLoadingTaskHandle } from '../core/pdf/document';
 import { mergeTextAnnotations } from '../core/annotations/textSync';
+import { extractExistingPdfAnnotations } from '../core/annotations/standardPdfAnnotations';
 import {
   adoptLegacyDocumentRecord,
   saveDocumentToStorage,
+  updateDocumentCover,
   updateDocumentPage,
 } from '../core/storage/documents';
+import { extractPdfCover, getCachedCover, setCachedCover, setCoverForDoc } from '../core/pdf/cover';
 import { fingerprintDocument } from '../core/storage/documentIdentity';
 import { loadStoredAnnotations } from '../core/storage/annotations';
 import { getStoredBookmarks } from '../core/storage/bookmarks';
@@ -57,6 +60,7 @@ export function useReaderDocumentLoader(opts: UseReaderDocumentLoaderOptions) {
     setPasswordModal,
     setDoc,
     setDocTitle,
+    setDocCoverUrl,
     setDocId,
     setNumPages,
     setCurrentPage,
@@ -113,6 +117,7 @@ export function useReaderDocumentLoader(opts: UseReaderDocumentLoaderOptions) {
     bookmarksHydratedRef.current = false;
     setDoc(null);
     setDocTitle('');
+    setDocCoverUrl?.('');
     setDocId('');
     setNumPages(0);
     setCurrentPage(1);
@@ -147,6 +152,7 @@ export function useReaderDocumentLoader(opts: UseReaderDocumentLoaderOptions) {
     setBookmarks,
     setCurrentPage,
     setDoc,
+    setDocCoverUrl,
     setDocId,
     setDocTitle,
     setDocumentError,
@@ -251,11 +257,14 @@ export function useReaderDocumentLoader(opts: UseReaderDocumentLoaderOptions) {
       setDocId(documentId);
       setNumPages(opened.numPages);
       setAnnotations([]);
-      void loadStoredAnnotations(documentId, title)
-        .then((stored) => {
+      void Promise.all([
+        loadStoredAnnotations(documentId, title).catch(() => []),
+        extractExistingPdfAnnotations(opened.doc).catch(() => []),
+      ])
+        .then(([stored, embedded]) => {
           if (annotationGeneration !== annotationsGenerationRef.current) return;
           annotationsHydratedRef.current = true;
-          setAnnotations((current) => mergeTextAnnotations(current, stored));
+          setAnnotations((current) => mergeTextAnnotations(mergeTextAnnotations(current, embedded), stored));
         })
         .catch(() => {
           if (annotationGeneration !== annotationsGenerationRef.current) return;
@@ -311,11 +320,28 @@ export function useReaderDocumentLoader(opts: UseReaderDocumentLoaderOptions) {
         changeTheme,
       });
 
+      const cachedCover = getCachedCover(documentId);
+      if (cachedCover) {
+        setDocCoverUrl?.(cachedCover);
+        setCoverForDoc(opened.doc, cachedCover);
+      }
+
       if (storageBuffer.byteLength > 0) {
-        void saveDocumentToStorage(documentId, title, storageBuffer, opened.numPages, initialPage)
+        void saveDocumentToStorage(documentId, title, storageBuffer, opened.numPages, initialPage, cachedCover)
           .then(() => adoptLegacyDocumentRecord(title, documentId));
       } else {
         void updateDocumentPage(documentId, initialPage, savedOffset);
+      }
+
+      if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+        void extractPdfCover(opened.doc).then((coverUrl) => {
+          if (coverUrl && generation === loadGenerationRef.current) {
+            setDocCoverUrl?.(coverUrl);
+            setCachedCover(documentId, coverUrl);
+            setCoverForDoc(opened.doc, coverUrl);
+            void updateDocumentCover(documentId, coverUrl);
+          }
+        });
       }
 
       if (previousDoc && previousDoc !== opened.doc) {
