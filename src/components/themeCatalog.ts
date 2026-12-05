@@ -2,12 +2,12 @@ import type { ThemeMode } from '../core/types';
 import type { getTranslations } from '../core/i18n/translations';
 
 export const THEME_DOTS: { id: ThemeMode; dot: string }[] = [
-  { id: 'paper', dot: '#d4c5a9' },
+  { id: 'paper', dot: '#F4ECE0' },
   { id: 'amber', dot: '#f59e0b' },
-  { id: 'amoled', dot: '#10b981' },
+  { id: 'amoled', dot: '#B91C47' },
   { id: 'eink', dot: '#9ca3af' },
   { id: 'midnight', dot: '#38bdf8' },
-  { id: 'pure', dot: '#ffffff' },
+  { id: 'pure', dot: '#FFFFFF' },
   { id: 'parchment', dot: '#d97706' },
   { id: 'sakura', dot: '#f472b6' },
   { id: 'forest', dot: '#34d399' },
