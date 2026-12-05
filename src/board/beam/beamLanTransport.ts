@@ -2,9 +2,12 @@ import { arrayBufferToBase64, base64ToArrayBuffer } from './beamUtils';
 
 class Channel<T> {
   onmessage: ((message: T) => void) | null = null;
+  constructor(handler?: (message: T) => void) {
+    if (handler) this.onmessage = handler;
+  }
 }
 
-const invoke = async <T>(_cmd: string, _args?: Record<string, unknown>): Promise<T> => {
+const invoke = async <T>(_cmd: string, _args?: unknown): Promise<T> => {
   throw new Error('LAN transport requires native runtime; use WebRTC in Browser mode.');
 };
 

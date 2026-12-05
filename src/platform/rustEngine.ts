@@ -1,6 +1,6 @@
 import { isTauriRuntime } from './runtime';
 
-const invoke = async <T>(_cmd: string, _args?: Record<string, unknown>): Promise<T> => {
+const invoke = async <T>(_cmd: string, _args?: unknown, _options?: unknown): Promise<T> => {
   throw new Error('Native Tauri IPC is disabled in Web mode.');
 };
 
