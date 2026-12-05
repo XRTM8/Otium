@@ -1,6 +1,5 @@
 import type { ThemeMode } from '../core/types';
 import { getThemeBackground } from '../app/themeBackground';
-import { isTauriRuntime } from './runtime';
 
 const LIGHT_THEMES: readonly ThemeMode[] = ['paper', 'parchment', 'eink', 'pure', 'sakura'];
 const ALL_THEMES: readonly ThemeMode[] = [

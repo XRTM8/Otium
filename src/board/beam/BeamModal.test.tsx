@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReaderController } from '../../app/useReaderController';
 import { beamService } from './beamService';
 import { BeamModal } from './BeamModal';
-import { saveRecentLanTarget } from './beamLanTransport';
 
 let host: HTMLDivElement;
 let root: Root;

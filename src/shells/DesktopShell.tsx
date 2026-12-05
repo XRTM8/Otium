@@ -12,7 +12,6 @@ import { TeachingProvider } from '../components/TeachingContext';
 import { useTeaching } from '../components/teachingContextValue';
 import { useDeviceUsage } from '../platform/deviceUsage';
 import { useAppMedia } from '../media/useAppMedia';
-import { describeFile } from '../media/media';
 import { beamService } from '../board/beam/beamService';
 const MediaWorkspace = React.lazy(() => import('../media/MediaWorkspace').then(module => ({ default: module.MediaWorkspace })));
 const BoardSplitWorkspace = React.lazy(() => import('../board/components/BoardSplitWorkspace').then(module => ({ default: module.BoardSplitWorkspace })));

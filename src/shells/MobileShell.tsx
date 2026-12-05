@@ -2,7 +2,6 @@ import React, { Suspense, useState } from 'react';
 import { useReaderController } from '../app/useReaderController';
 import { getThemeBackground } from '../app/themeBackground';
 import { registerBackHandler } from '../core/navigation/backHandler';
-import { ErrorBoundary } from '../components/ErrorBoundary';
 import { MobileToolbar } from '../components/MobileToolbar';
 import { ReaderOverlays } from '../components/ReaderOverlays';
 import { ReaderWorkspace } from '../components/ReaderWorkspace';

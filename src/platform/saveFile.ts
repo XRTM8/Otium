@@ -1,7 +1,10 @@
 export type SaveTextOutcome = 'native-picker' | 'download' | 'unavailable';
 
 function sanitizeFilename(raw: string, fallback = 'otium-export.txt'): string {
-  const cleaned = raw.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim();
+  const withoutControls = Array.from(raw)
+    .map((ch) => (ch.charCodeAt(0) < 32 ? '_' : ch))
+    .join('');
+  const cleaned = withoutControls.replace(/[<>:"/\\|?*]/g, '_').trim();
   return cleaned || fallback;
 }
 

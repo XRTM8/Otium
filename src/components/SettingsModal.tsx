@@ -1,4 +1,3 @@
-import { localStorage } from '../platform/storage';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   RotateCcw,
